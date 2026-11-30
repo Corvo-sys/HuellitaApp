@@ -12,28 +12,44 @@ import java.util.List;
 public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.ViewHolder> {
 
     private List<Mascota> listaMascotas;
+    private OnMascotaClick listener;
 
-    public MascotaAdapter(List<Mascota> listaMascotas) {
+    public interface OnMascotaClick {
+        void onClick(Mascota mascota);
+    }
+
+    public MascotaAdapter(List<Mascota> listaMascotas,
+                          OnMascotaClick listener) {
+
         this.listaMascotas = listaMascotas;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent,
+                                         int viewType) {
 
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_mascota, parent, false);
+                .inflate(R.layout.item_mascota,
+                        parent,
+                        false);
 
         return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ViewHolder holder,
+                                 int position) {
 
         Mascota mascota = listaMascotas.get(position);
 
         holder.txtNombre.setText(mascota.getNombre());
         holder.txtEspecie.setText(mascota.getEspecie());
+
+        holder.itemView.setOnClickListener(v -> {
+            listener.onClick(mascota);
+        });
     }
 
     @Override

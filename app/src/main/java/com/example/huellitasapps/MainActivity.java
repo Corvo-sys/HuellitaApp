@@ -36,7 +36,18 @@ public class MainActivity extends AppCompatActivity {
 
         listaMascotas = new ArrayList<>();
 
-        adapter = new MascotaAdapter(listaMascotas);
+        adapter = new MascotaAdapter(
+                listaMascotas,
+                mascota -> {
+
+                    Intent intent = new Intent(
+                            MainActivity.this,
+                            VerActivity.class);
+
+                    intent.putExtra("id", mascota.getId());
+
+                    startActivity(intent);
+                });
 
         recyclerMascotas.setLayoutManager(
                 new LinearLayoutManager(this));
@@ -61,7 +72,13 @@ public class MainActivity extends AppCompatActivity {
         db.collection("mascotas")
                 .addSnapshotListener((value, error) -> {
 
-                    if (value == null) return;
+                    if (error != null) {
+                        return;
+                    }
+
+                    if (value == null) {
+                        return;
+                    }
 
                     listaMascotas.clear();
 
