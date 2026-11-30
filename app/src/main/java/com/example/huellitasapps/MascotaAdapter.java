@@ -1,3 +1,56 @@
 package com.example.huellitasapps;
-public class MascotaAdapter {
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+public class MascotaAdapter extends RecyclerView.Adapter<MascotaAdapter.ViewHolder> {
+
+    private List<Mascota> listaMascotas;
+
+    public MascotaAdapter(List<Mascota> listaMascotas) {
+        this.listaMascotas = listaMascotas;
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_mascota, parent, false);
+
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+
+        Mascota mascota = listaMascotas.get(position);
+
+        holder.txtNombre.setText(mascota.getNombre());
+        holder.txtEspecie.setText(mascota.getEspecie());
+    }
+
+    @Override
+    public int getItemCount() {
+        return listaMascotas.size();
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+
+        TextView txtNombre;
+        TextView txtEspecie;
+
+        public ViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            txtNombre = itemView.findViewById(R.id.txtNombre);
+            txtEspecie = itemView.findViewById(R.id.txtEspecie);
+        }
+    }
 }
