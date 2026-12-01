@@ -34,11 +34,10 @@
             android:layout_height="wrap_content"
             android:text="Vacunado"/>
 
-        <EditText
-            android:id="@+id/etEstado"
+        <Spinner
+            android:id="@+id/spEstado"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Disponible"/>
+            android:layout_height="wrap_content"/>
 
         <EditText
             android:id="@+id/etDescripcion"
@@ -51,6 +50,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Guardar"/>
+
+        <Button
+            android:id="@+id/btnRegresar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Regresar"/>
 
     </LinearLayout>
 

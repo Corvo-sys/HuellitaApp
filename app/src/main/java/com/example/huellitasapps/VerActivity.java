@@ -31,12 +31,10 @@ public class VerActivity extends AppCompatActivity {
     private TextView txtVacunado;
     private TextView txtEstado;
     private TextView txtDescripcion;
-
     private Button btnEditar;
     private Button btnEliminar;
-
+    private Button btnRegresar;
     private FirebaseFirestore db;
-
     private String idDocumento;
 
     @Override
@@ -53,15 +51,13 @@ public class VerActivity extends AppCompatActivity {
 
         btnEditar = findViewById(R.id.btnEditar);
         btnEliminar = findViewById(R.id.btnEliminar);
+        btnRegresar = findViewById(R.id.btnRegresar);
 
         db = FirebaseFirestore.getInstance();
 
         idDocumento = getIntent().getStringExtra("id");
 
-        btnEditar.setOnClickListener(v -> {
-
-            Intent intent = new Intent(VerActivity.this, EditarActivity.class);
-            intent.putExtra("id", idDocumento);
+        btnEditar.setOnClickListener(v -> {Intent intent = new Intent(VerActivity.this, EditarActivity.class);intent.putExtra("id", idDocumento);
             startActivity(intent);
 
         });
@@ -70,41 +66,30 @@ public class VerActivity extends AppCompatActivity {
             eliminarMascota();}).setNegativeButton("No", null).show();
         });
 
+        btnRegresar.setOnClickListener(view -> finish());
+
         cargarMascota();
     }
 
-    private void cargarMascota() {
+    private void cargarMascota() {db.collection("mascotas").document(idDocumento).get().addOnSuccessListener(documentSnapshot -> {
 
-        db.collection("mascotas")
-                .document(idDocumento)
-                .get()
-                .addOnSuccessListener(documentSnapshot -> {
+        Mascota mascota = documentSnapshot.toObject(Mascota.class);
 
-                    Mascota mascota =
-                            documentSnapshot.toObject(Mascota.class);
+        if (mascota != null) {
 
-                    if (mascota != null) {
+            txtNombre.setText(mascota.getNombre());
 
-                        txtNombre.setText(mascota.getNombre());
+            txtEspecie.setText("Especie: " + mascota.getEspecie());
 
-                        txtEspecie.setText("Especie: " + mascota.getEspecie());
+            txtEdad.setText("Edad: " + mascota.getEdad());
 
-                        txtEdad.setText("Edad: " + mascota.getEdad());
+            txtVacunado.setText("Vacunado: " + (mascota.isVacunado() ? "Sí" : "No"));
 
-                        txtVacunado.setText("Vacunado: " + (mascota.isVacunado() ? "Sí" : "No"));
+            txtEstado.setText("Estado: " + mascota.getEstado());
 
-                        txtEstado.setText("Estado: " + mascota.getEstado());
-
-                        txtDescripcion.setText("Descripción: " + mascota.getDescripcion());
-                    }
-                });
+            txtDescripcion.setText("Descripción: " + mascota.getDescripcion());
+        }});
     }
 
-    private void eliminarMascota() {
-
-        db.collection("mascotas").document(idDocumento).delete().addOnSuccessListener(unused -> {
-            Toast.makeText(this, "Mascota eliminada", Toast.LENGTH_SHORT).show();
-            finish();
-        }).addOnFailureListener(e -> {Toast.makeText(this, "Error al eliminar", Toast.LENGTH_SHORT).show();});
-    }
+    private void eliminarMascota() {db.collection("mascotas").document(idDocumento).delete().addOnSuccessListener(unused -> {Toast.makeText(this, "Mascota eliminada", Toast.LENGTH_SHORT).show();finish();}).addOnFailureListener(e -> {Toast.makeText(this, "Error al eliminar", Toast.LENGTH_SHORT).show();});}
 }

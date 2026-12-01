@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">HuellitasApps</string>
+
+    <string-array name="estados_mascota">
+        <item>Disponible</item>
+        <item>En adopción</item>
+        <item>Adoptado</item>
+        <item>En tratamiento</item>
+    </string-array>
+
 </resources>

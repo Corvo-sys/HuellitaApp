@@ -11,12 +11,9 @@ public class Mascota {
     private String descripcion;
 
     public Mascota() {
-        // Constructor vacío requerido por Firestore
-    }
 
-    public Mascota(String nombre, String especie, int edad,
-                   boolean vacunado, String estado,
-                   String descripcion) {
+    }
+    public Mascota(String nombre, String especie, int edad, boolean vacunado, String estado, String descripcion) {
         this.nombre = nombre;
         this.especie = especie;
         this.edad = edad;

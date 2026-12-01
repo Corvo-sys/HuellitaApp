@@ -36,29 +36,20 @@ public class MainActivity extends AppCompatActivity {
 
         listaMascotas = new ArrayList<>();
 
-        adapter = new MascotaAdapter(
-                listaMascotas,
-                mascota -> {
+        adapter = new MascotaAdapter(listaMascotas, mascota -> {
 
-                    Intent intent = new Intent(
-                            MainActivity.this,
-                            VerActivity.class);
+                    Intent intent = new Intent(MainActivity.this, VerActivity.class);
 
                     intent.putExtra("id", mascota.getId());
 
                     startActivity(intent);
-                });
+        });
 
-        recyclerMascotas.setLayoutManager(
-                new LinearLayoutManager(this));
+        recyclerMascotas.setLayoutManager(new LinearLayoutManager(this));
 
         recyclerMascotas.setAdapter(adapter);
 
-        btnAgregar.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    AgregarActivity.class);
+        btnAgregar.setOnClickListener(v -> {Intent intent = new Intent(MainActivity.this, AgregarActivity.class);
 
             startActivity(intent);
 
@@ -69,8 +60,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void cargarMascotas() {
 
-        db.collection("mascotas")
-                .addSnapshotListener((value, error) -> {
+        db.collection("mascotas").addSnapshotListener((value, error) -> {
 
                     if (error != null) {
                         return;
