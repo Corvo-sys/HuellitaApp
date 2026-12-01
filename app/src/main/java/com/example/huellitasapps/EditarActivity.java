@@ -47,6 +47,7 @@ public class EditarActivity extends AppCompatActivity {
         cbVacunado = findViewById(R.id.cbVacunado);
 
         btnActualizar = findViewById(R.id.btnActualizar);
+        btnActualizar.setBackgroundTintList(null);
 
         db = FirebaseFirestore.getInstance();
 
@@ -88,6 +89,7 @@ public class EditarActivity extends AppCompatActivity {
 
         idDocumento = getIntent().getStringExtra("id");
         btnRegresar = findViewById(R.id.btnRegresar);
+        btnRegresar.setBackgroundTintList(null);
 
         cargarMascota();
 

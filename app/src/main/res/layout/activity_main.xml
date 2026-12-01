@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
+
+<LinearLayout  xmlns:android="http://schemas.android.com/apk/res/android"  android:layout_width="match_parent"  android:layout_height="match_parent"  android:orientation="vertical"  android:padding="16dp"  android:background="#F3E9DC">
 
     <TextView
         android:layout_width="match_parent"
@@ -12,18 +8,28 @@
         android:text="HuellitasApp"
         android:textSize="28sp"
         android:textStyle="bold"
+        android:textColor="#49372B"
         android:gravity="center"
-        android:padding="16dp"/>
+        android:padding="20dp"/>
 
     <Button
         android:id="@+id/btnAgregar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Agregar Mascota"/>
+        android:text="Agregar Mascota"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:minHeight="52dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/boton_redondeado"
+        android:backgroundTint="@null"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerMascotas"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"/>
 
 </LinearLayout>

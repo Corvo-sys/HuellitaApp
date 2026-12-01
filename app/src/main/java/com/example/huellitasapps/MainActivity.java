@@ -30,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         btnAgregar = findViewById(R.id.btnAgregar);
+        btnAgregar.setBackgroundTintList(null);
         recyclerMascotas = findViewById(R.id.recyclerMascotas);
 
         db = FirebaseFirestore.getInstance();

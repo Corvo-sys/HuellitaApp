@@ -92,7 +92,9 @@ public class AgregarActivity extends AppCompatActivity {
 
         cbVacunado = findViewById(R.id.cbVacunado);
         btnGuardar = findViewById(R.id.btnGuardar);
+        btnGuardar.setBackgroundTintList(null);
         btnRegresar = findViewById(R.id.btnRegresar);
+        btnRegresar.setBackgroundTintList(null);
 
         db = FirebaseFirestore.getInstance();
 
