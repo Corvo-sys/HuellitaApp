@@ -50,8 +50,11 @@ public class VerActivity extends AppCompatActivity {
         txtDescripcion = findViewById(R.id.txtDescripcion);
 
         btnEditar = findViewById(R.id.btnEditar);
+        btnEditar.setBackgroundTintList(null);
         btnEliminar = findViewById(R.id.btnEliminar);
+        btnEliminar.setBackgroundTintList(null);
         btnRegresar = findViewById(R.id.btnRegresar);
+        btnRegresar.setBackgroundTintList(null);
 
         db = FirebaseFirestore.getInstance();
 

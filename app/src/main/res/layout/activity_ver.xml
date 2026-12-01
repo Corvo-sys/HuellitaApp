@@ -1,63 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F3E9DC"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <TextView
-            android:id="@+id/txtNombre"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="Información de la mascota"
             android:textSize="24sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold"
+            android:textColor="#49372B"
+            android:gravity="center"
+            android:padding="16dp"/>
 
-        <TextView
-            android:id="@+id/txtEspecie"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/tarjeta_mascota">
 
-        <TextView
-            android:id="@+id/txtEdad"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/txtNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#49372B"
+                android:gravity="center"
+                android:paddingBottom="16dp"/>
 
-        <TextView
-            android:id="@+id/txtVacunado"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Especie"
+                android:textStyle="bold"
+                android:textColor="#A77B55"
+                android:textSize="14sp"/>
 
-        <TextView
-            android:id="@+id/txtEstado"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/txtEspecie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#49372B"
+                android:textSize="16sp"
+                android:paddingBottom="12dp"/>
 
-        <TextView
-            android:id="@+id/txtDescripcion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Edad"
+                android:textStyle="bold"
+                android:textColor="#A77B55"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtEdad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#49372B"
+                android:textSize="16sp"
+                android:paddingBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Vacunación"
+                android:textStyle="bold"
+                android:textColor="#A77B55"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtVacunado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#49372B"
+                android:textSize="16sp"
+                android:paddingBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Estado"
+                android:textStyle="bold"
+                android:textColor="#A77B55"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#49372B"
+                android:textSize="16sp"
+                android:paddingBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Descripción"
+                android:textStyle="bold"
+                android:textColor="#A77B55"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:id="@+id/txtDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#49372B"
+                android:textSize="16sp"
+                android:paddingBottom="8dp"/>
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnEditar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Editar"/>
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:text="Editar mascota"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/boton_redondeado"
+            android:backgroundTint="@null"/>
 
         <Button
             android:id="@+id/btnEliminar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Eliminar"/>
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="Eliminar mascota"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/boton_eliminar"
+            android:backgroundTint="@null"/>
 
         <Button
             android:id="@+id/btnRegresar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Regresar"/>
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="16dp"
+            android:text="Regresar"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/boton_secundario"
+            android:backgroundTint="@null"/>
 
     </LinearLayout>
 
